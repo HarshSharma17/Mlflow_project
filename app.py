@@ -3,6 +3,7 @@ import os
 import warnings
 import sys
 import logging
+import dagshub
 
 import pandas as pd
 import numpy as np
@@ -58,11 +59,16 @@ if __name__ == "__main__":
     l1_ratio = float(sys.argv[2]) if len(sys.argv) > 2 else 0.5
 
     # DagsHub remote tracking
-    remote_server_uri = (
-        "https://dagshub.com/HarshSharma17/Mlflow_project.mlflow"
-    )
+    # remote_server_uri = (
+    #     "https://dagshub.com/HarshSharma17/Mlflow_project.mlflow"
+    # )
 
-    mlflow.set_tracking_uri(remote_server_uri)
+    # mlflow.set_tracking_uri(remote_server_uri)
+
+    dagshub.init(
+    repo_owner="HarshSharma17",
+    repo_name="Mlflow_project",
+    mlflow=True)
 
     # Experiment name
     mlflow.set_experiment("Wine_Quality_ElasticNet")
